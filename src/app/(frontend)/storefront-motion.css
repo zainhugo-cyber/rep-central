@@ -1,0 +1,123 @@
+@keyframes rep-arrive {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes rep-pop {
+  0% { scale: .8; }
+  65% { scale: 1.13; }
+  100% { scale: 1; }
+}
+
+@keyframes rep-bag-sweep {
+  from { translate: -100% 0; }
+  to { translate: 100% 0; }
+}
+
+@keyframes rep-bag-ring {
+  from { scale: .94; opacity: .85; }
+  to { scale: 1.42 2.05; opacity: 0; }
+}
+
+@keyframes rep-bag-spark {
+  0% { opacity: 0; translate: -8px 0; }
+  17% { opacity: 1; }
+  100% { opacity: 0; translate: 65px 0; }
+}
+
+@keyframes rep-bag-check {
+  0% { opacity: 0; scale: .35; rotate: -22deg; }
+  58% { opacity: 1; scale: 1.24; rotate: 7deg; }
+  100% { opacity: 1; scale: 1; rotate: 0deg; }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .store-motion {
+      --rep-spring: cubic-bezier(.2,.8,.25,1.25);
+    }
+
+    .store-motion :where(button:not(:disabled), a[href], summary, select, input, textarea, label:has(input[type='radio'])) {
+      transition: translate 180ms var(--rep-spring), scale 180ms var(--rep-spring), color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 220ms ease;
+    }
+
+    .store-motion :where(button:not(:disabled), a[href], summary):active {
+      scale: .965;
+    }
+
+    .store-motion :where(input, select, textarea):focus-visible,
+    .store-motion label:has(input[type='radio']:checked) {
+      box-shadow: 0 0 0 2px #87c6fa35;
+    }
+
+    .store-motion :where(.rep-primary, .rep-secondary):focus-visible {
+      translate: 0 -2px;
+    }
+
+    .store-motion .rep-card img,
+    .store-motion .rep-card .rep-arrow,
+    .store-motion .rep-icon svg {
+      transition: transform 240ms var(--rep-spring);
+    }
+
+    .store-motion .rep-card .rep-arrow { display: inline-block; }
+    .store-motion .rep-card:focus-visible img { transform: scale(1.035); }
+    .store-motion .rep-card:focus-visible .rep-arrow { transform: translateX(5px); }
+    .store-motion .rep-icon[data-action='Search']:focus-visible svg { transform: scale(1.12) rotate(-10deg); }
+    .store-motion .rep-icon[data-action='Account']:focus-visible svg { transform: translateY(-3px); }
+    .store-motion .rep-icon[data-action='Bag']:focus-visible svg { transform: rotate(-12deg); }
+
+    .store-motion :where(.rep-announcement, dialog[open], dialog[open] .rep-panel),
+    .store-motion details[open] > :not(summary) {
+      animation: rep-arrive 230ms ease-out both;
+    }
+
+    .store-motion .rep-pop { animation: rep-pop 260ms ease-out both; }
+    .store-motion .rep-bag-sweep {
+      background: linear-gradient(110deg, transparent 20%, #e4f4ff 50%, transparent 80%);
+      animation: rep-bag-sweep 500ms ease-out both;
+    }
+    .store-motion .rep-bag-ring { animation: rep-bag-ring 620ms cubic-bezier(.12,.65,.25,1) both; }
+    .store-motion .rep-bag-ring-echo { animation-delay: 100ms; }
+    .store-motion .rep-bag-spark { animation: rep-bag-spark 680ms cubic-bezier(.12,.65,.3,1) both; }
+    .store-motion svg g:nth-child(even) .rep-bag-spark { animation-duration: 530ms; animation-delay: 90ms; }
+    .store-motion .rep-bag-check { animation: rep-bag-check 420ms cubic-bezier(.2,.7,.3,1) both; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .store-motion :where(button:not(:disabled), a[href], summary):hover { translate: 0 -1px; }
+      .store-motion .rep-primary:hover { translate: 0 -3px; box-shadow: 0 6px 22px #87c6fa55; }
+      .store-motion .rep-secondary:hover { translate: 0 -2px; box-shadow: inset 0 0 0 1px #87c6fa55; }
+      .store-motion nav :where(a, button):hover { translate: 0 -2px; }
+      .store-motion .rep-card:hover { translate: 0 -4px; box-shadow: 0 12px 30px #0009; }
+      .store-motion .rep-card:hover img { transform: scale(1.035); }
+      .store-motion .rep-card:hover .rep-arrow { transform: translateX(5px); }
+      .store-motion .rep-icon[data-action='Search']:hover svg { transform: scale(1.12) rotate(-10deg); }
+      .store-motion .rep-icon[data-action='Account']:hover svg { transform: translateY(-3px); }
+      .store-motion .rep-icon[data-action='Bag']:hover svg { transform: rotate(-12deg); }
+      .store-motion label:has(input[type='radio']):hover { border-color: #87c6fa; }
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
